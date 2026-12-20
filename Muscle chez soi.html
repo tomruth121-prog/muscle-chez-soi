@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Muscle chez soi</title>
+<meta name="claude:search" content="Appli mobile en français pour les jeunes : séances de renforcement musculaire à faire à la maison sans matériel, avec minuteur guidé, suivi de série, et habitudes saines comme manger moins de sucre. Ressemble à une appli de sport type home workout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap">
+<style>
+:root{--bg:#E8EDF3;--card:#fff;--ink:#14213D;--mute:#5A6577;--acc:#2F5BFF;--accink:#fff;--ok:#16895C;--line:#CBD3DE;--warn:#FFE9E3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101826;--card:#192438;--ink:#EAF0FA;--mute:#98A5BA;--acc:#6F8CFF;--accink:#0B1220;--ok:#4CC596;--line:#2A3850;--warn:#3A2420}}
+:root[data-theme="dark"]{--bg:#101826;--card:#192438;--ink:#EAF0FA;--mute:#98A5BA;--acc:#6F8CFF;--accink:#0B1220;--ok:#4CC596;--line:#2A3850;--warn:#3A2420}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:2.1rem;font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
+h2{font-size:1.2rem;font-weight:800;margin:26px 0 10px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:var(--accink);font-weight:800;padding:14px 18px;border-radius:12px;width:100%;font-size:1.05rem}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 4px;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--accink)}
+.wk{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.wk b{font-size:1.1rem;display:block}
+.wk span{color:var(--mute);font-size:.9rem}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{font-size:2rem;font-weight:900;display:block;line-height:1}
+.stat span{color:var(--mute);font-size:.85rem}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;padding:14px 4px;font-weight:600;color:var(--mute)}
+nav button[aria-current=page]{color:var(--acc);font-weight:800;box-shadow:inset 0 3px 0 var(--acc)}
+.run{text-align:center;padding-top:10px}
+.big{font-size:6.5rem;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.rest .big{color:var(--ok)}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.chk i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--accink)}
+.chk[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}
+.chk b{display:block}
+.chk span{color:var(--mute);font-size:.9rem}
+.swap{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.swap:last-child{border:0}
+.swap s{color:var(--mute)}
+.note{background:var(--warn);border-radius:12px;padding:12px 14px;font-size:.9rem}
+.hint{font-size:.85rem;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal b{font-size:.8rem;color:var(--mute);font-weight:600}.cal div{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums}.cal .on{background:var(--ok);color:var(--accink);font-weight:900}.cal .now{box-shadow:inset 0 0 0 2px var(--acc)}.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calh button{background:var(--bg);border-radius:10px;width:44px;height:44px;font-size:1.2rem;font-weight:800}.calh span{font-weight:800;text-transform:capitalize}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var WK={
+haut:{n:"Haut du corps",e:[["Pompes","Sur les genoux si c’est trop dur. Dos bien droit."],["Pompes inclinées","Mains sur une chaise ou un lit."],["Dips sur chaise","Descends les coudes à 90°."],["Superman","Allongé sur le ventre, lève bras et jambes."],["Planche","Ventre serré, corps en ligne."]]},
+jambes:{n:"Jambes et fessiers",e:[["Squats","Genoux dans l’axe des pieds, dos droit."],["Fentes alternées","Un grand pas en avant, genou arrière vers le sol."],["Pont fessier","Sur le dos, monte le bassin et serre."],["Chaise contre le mur","Cuisses à l’horizontale, tiens la position."],["Montées sur pointes","Debout, monte sur la pointe des pieds."]]},
+abdos:{n:"Abdos et gainage",e:[["Crunchs","Lève les épaules, pas la nuque."],["Mountain climbers","Planche, genoux vers la poitrine."],["Planche latérale","Moitié du temps sur chaque côté."],["Relevés de jambes","Sur le dos, jambes tendues, monte-les."],["Planche","Ne creuse pas le dos."]]},
+full:{n:"Tout le corps",e:[["Jumping jacks","Échauffement : cardio sans matériel."],["Squats","Descends en poussant les fesses vers l’arrière."],["Pompes","Sur les genoux si besoin."],["Fentes alternées","Garde le buste droit."],["Planche","Respire normalement."]]}
+};
+var LV={1:{w:30,r:20,l:"Débutant"},2:{w:40,r:15,l:"Moyen"},3:{w:45,r:15,l:"Costaud"}};
+var HAB=[["Boire de l’eau","Une gourde à portée de main, surtout à la place des sodas."],["Moins de sucre","Un seul produit sucré aujourd’hui, pas plus."],["Des légumes ou un fruit","Au moins un à chaque repas principal."],["Des protéines","Œufs, yaourt nature, poulet, légumineuses ou fromage blanc."],["Dormir 8 h","Le muscle se construit pendant le sommeil."],["Marcher 20 minutes","Trajet à pied, escaliers, tour du quartier."]];
+var SWAPS=[["Soda","Eau pétillante + citron"],["Céréales sucrées","Flocons d’avoine + fruit"],["Jus de fruit","Un vrai fruit"],["Barre chocolatée","Yaourt nature + banane"],["Chips","Pop-corn maison ou noix"]];
+var S={tab:"seances",lv:2,cm:0,run:null,data:{days:[],habs:{}}};
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function load(){try{var r=localStorage.getItem("mcs");if(r)S.data=JSON.parse(r)}catch(e){}}
+function save(){try{localStorage.setItem("mcs",JSON.stringify(S.data))}catch(e){}}
+function streak(){var n=0,d=new Date();for(var i=0;i<400;i++){var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(S.data.days.indexOf(k)>-1)n++;else if(i>0)break;d.setDate(d.getDate()-1)}return n}
+function $(h){return h}
+function nav(){var t=[["seances","Séances"],["habitudes","Habitudes"],["suivi","Suivi"]];document.getElementById("nav").innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'"'+(S.tab===x[0]&&!S.run?' aria-current="page"':'')+'>'+x[1]+'</button>'}).join("")}
+function view(){nav();var a=document.getElementById("app");
+if(S.run){return runView(a)}
+if(S.tab==="seances"){
+a.innerHTML='<h1>Muscle chez soi</h1><p class="mute">Pas de salle, pas de matériel. Une chaise et un peu de place suffisent.</p><h2>Ton niveau</h2><div class="seg">'+[1,2,3].map(function(k){return '<button data-lv="'+k+'" aria-pressed="'+(S.lv==k)+'">'+LV[k].l+'</button>'}).join("")+'</div><p class="hint">'+LV[S.lv].w+' s d’effort, '+LV[S.lv].r+' s de repos, 2 tours.</p><h2>Choisis une séance</h2>'+Object.keys(WK).map(function(k){var m=Math.round(WK[k].e.length*2*(LV[S.lv].w+LV[S.lv].r)/60);return '<button class="wk" data-wk="'+k+'"><div><b>'+WK[k].n+'</b><span>'+WK[k].e.length+' exercices, environ '+m+' min</span></div><b>Go</b></button>'}).join("")+'<div class="note">Échauffe-toi 2 minutes avant. Si une douleur vive apparaît, arrête-toi.</div>';
+}else if(S.tab==="habitudes"){
+var h=S.data.habs[today()]||[];
+a.innerHTML='<h1>Habitudes</h1><p class="mute">Perdre du poids durablement passe par de petits changements, pas par des privations. Coche ce que tu as réussi aujourd’hui.</p><h2>Aujourd’hui : '+h.length+'/'+HAB.length+'</h2>'+HAB.map(function(x,i){var on=h.indexOf(i)>-1;return '<button class="chk" data-h="'+i+'" aria-pressed="'+on+'"><i>'+(on?'✓':'')+'</i><div><b>'+x[0]+'</b><span>'+x[1]+'</span></div></button>'}).join("")+'<h2>Échanges malins</h2><div class="card">'+SWAPS.map(function(s){return '<div class="swap"><s>'+s[0]+'</s><b>'+s[1]+'</b></div>'}).join("")+'</div><div class="note">Ne saute pas de repas et ne te pèse pas tous les jours. Si tu te sens mal avec ton corps ou ton assiette, parles-en à un médecin ou à un adulte de confiance.</div>';
+}else{
+var n=S.data.days.length;
+a.innerHTML='<h1>Ton suivi</h1><div class="stats"><div class="stat"><b>'+streak()+'</b><span>jours d’affilée</span></div><div class="stat"><b>'+n+'</b><span>séances faites</span></div></div><h2>Calendrier</h2>'+cal()+'<h2>Garder l’appli sous la main</h2><div class="card"><p><b>Sur iPhone :</b> ouvre ce lien dans Safari, touche Partager, puis « Sur l’écran d’accueil ».</p><p><b>Sur Android :</b> dans Chrome, menu ⋮ puis « Ajouter à l’écran d’accueil ».</p><p class="hint">L’appli s’ouvre alors comme une vraie appli. Pour la publier sur l’App Store, il faut un compte développeur Apple et une version native.</p></div>';
+}}
+function cal(){var b=new Date();b.setDate(1);b.setMonth(b.getMonth()+S.cm);var y=b.getFullYear(),m=b.getMonth(),f=(b.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),t=today(),c=0,g="";["L","M","M","J","V","S","D"].forEach(function(x){g+="<b>"+x+"</b>"});for(var i=0;i<f;i++)g+="<div></div>";for(var d=1;d<=nd;d++){var k=y+"-"+(m+1)+"-"+d,on=S.data.days.indexOf(k)>-1;if(on)c++;g+='<div class="'+(on?"on ":"")+(k===t?"now":"")+'">'+d+"</div>"}return '<div class="card"><div class="calh"><button data-cm="-1" aria-label="Mois précédent">‹</button><span>'+b.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</span><button data-cm="1" aria-label="Mois suivant">›</button></div><div class="cal">'+g+'</div><p class="hint" style="margin:12px 0 0">'+c+' séance(s) ce mois-ci. Les jours en vert sont des jours où tu t’es entraîné.</p></div>'}
+var T=null;
+function start(k){var ex=WK[k].e,l=LV[S.lv],steps=[];for(var r=0;r<2;r++)ex.forEach(function(e,i){steps.push({t:"w",n:e[0],tip:e[1],d:l.w,tour:r+1,i:i+1,tot:ex.length});steps.push({t:"r",n:"Repos",tip:"Prochain : "+ex[(i+1)%ex.length][0],d:l.r})});steps.pop();S.run={k:k,steps:steps,p:0,left:steps[0].d,paused:false,done:false};tick()}
+function tick(){clearInterval(T);T=setInterval(function(){var r=S.run;if(!r||r.paused||r.done)return;r.left--;if(r.left<=0){r.p++;if(r.p>=r.steps.length){r.done=true;clearInterval(T);var d=today();if(S.data.days.indexOf(d)<0)S.data.days.push(d);save()}else r.left=r.steps[r.p].d;try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}view()},1000);view()}
+function runView(a){var r=S.run;if(r.done){a.innerHTML='<div class="run"><h1>Bien joué.</h1><p class="mute">Séance terminée. Tu es à '+streak()+' jour(s) d’affilée.</p><p class="hint">Bois de l’eau et étire-toi 2 minutes.</p><button class="btn" data-x="1">Retour</button></div>';return}
+var s=r.steps[r.p];a.className="";a.innerHTML='<div class="run '+(s.t==="r"?"rest":"")+'"><p class="mute">'+(s.t==="w"?'Tour '+s.tour+'/2, exercice '+s.i+'/'+s.tot:'Souffle')+'</p><h1>'+s.n+'</h1><p class="mute">'+s.tip+'</p><div class="big">'+r.left+'</div><div class="bar"><i style="width:'+Math.round(r.p/r.steps.length*100)+'%"></i></div><button class="btn" data-pause="1">'+(r.paused?'Reprendre':'Pause')+'</button><p></p><button class="btn alt" data-skip="1">Passer</button><p></p><button class="btn alt" data-x="1">Arrêter</button></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset;
+if(D.t){S.tab=D.t;S.run=null}
+else if(D.lv)S.lv=+D.lv;
+else if(D.cm)S.cm+=+D.cm;
+else if(D.wk)return start(D.wk);
+else if(D.h!==undefined){var d=today(),h=S.data.habs[d]||[],i=+D.h,j=h.indexOf(i);if(j>-1)h.splice(j,1);else h.push(i);S.data.habs[d]=h;save()}
+else if(D.pause)S.run.paused=!S.run.paused;
+else if(D.skip){var r=S.run;r.p++;if(r.p>=r.steps.length){r.done=true;var q=today();if(S.data.days.indexOf(q)<0)S.data.days.push(q);save()}else r.left=r.steps[r.p].d}
+else if(D.x){clearInterval(T);S.run=null}
+view()});
+load();view();
+</script>
+</body>
+</html>
